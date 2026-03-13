@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -X POST \"https://api.qa.liberationemr.com/api/master/login\" -H \"Content-Type: application/json\" -H \"Origin: https://alien005.qa.liberationemr.com\" -d '{\"\"username\"\":\"\"johnny@yopmail.com\"\",\"\"password\"\":\"\"Pass@123\"\"}' -D -)",
+      "Bash(grep -o '..\\\\{0,100\\\\}/api/master/login.\\\\{0,200\\\\}')",
+      "Bash(curl -s -X POST \"https://api.qa.liberationemr.com/api/master/login\" -H \"Content-Type: application/json\" -H \"Origin: https://alien005.qa.liberationemr.com\" -H \"X-TENANT-ID: alien005\" -d '{\"\"username\"\":\"\"johnny@yopmail.com\"\",\"\"password\"\":\"\"Pass@123\"\"}' -D -)",
+      "Bash(grep -o '..\\\\{0,200\\\\}getAccessToken1.\\\\{0,300\\\\}')",
+      "Bash(curl -s -X POST \"https://auth.qa.liberationemr.com/realms/tenant-group/protocol/openid-connect/token\" -H \"Content-Type: application/x-www-form-urlencoded\" -d \"grant_type=password&client_id=public-client&username=johnny@yopmail.com&password=Pass@123&scope=openid\" -D -)",
+      "Bash(curl -s \"https://auth.qa.liberationemr.com/realms/tenant-group/protocol/openid-connect/auth?client_id=public-client&redirect_uri=https://alien005.qa.liberationemr.com/alien005/admin/landing-page&response_type=code&scope=openid&code_challenge=abc123&code_challenge_method=S256\")",
+      "Bash(curl -sv \"https://auth.qa.liberationemr.com/realms/tenant-group/protocol/openid-connect/auth?client_id=public-client&redirect_uri=https://alien005.qa.liberationemr.com/alien005/admin/landing-page&response_type=code&scope=openid&code_challenge=abc123&code_challenge_method=S256\")",
+      "Bash(find c:/Users/TTPL-LNVL15-0313/Desktop/BMAD/pixel-agents -type f -not -path */node_modules/* -not -path */.git/*)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\TTPL-LNVL15-0313\\Desktop\\BMAD\\BMAD-QA-AGENTS\\.claude\\commands",
+      "c:\\Users\\TTPL-LNVL15-0313\\Desktop\\BMAD\\BMAD-QA-AGENTS\\docs"
+    ]
+  }
+}
